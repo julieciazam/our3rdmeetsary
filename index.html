@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Best Misunderstanding of My Life</title>
+<style>
+  :root{
+    --navy:#0b1026;
+    --navy-2:#101736;
+    --navy-3:#161f45;
+    --gold:#d9b45b;
+    --gold-soft:#e6c987;
+    --gold-dim:rgba(217,180,91,.35);
+    --cream:#f6efe3;
+    --cream-dim:rgba(246,239,227,.72);
+    --sunflower:#e9b44c;
+    --blue:#8ea6e0;
+    --blue-deep:#3d5aa8;
+    --blue-dim:rgba(142,166,224,.35);
+    --serif:Georgia,'Playfair Display','Times New Roman',serif;
+    --sans:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--navy);
+    color:var(--cream);
+    font-family:var(--sans);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  ::selection{background:var(--gold);color:var(--navy)}
+
+  /* ---------- particles canvas ---------- */
+  #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+  /* ---------- generic ---------- */
+  main{position:relative;z-index:1}
+  section{
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:90px 22px;position:relative;
+    text-align:center;
+  }
+  .kicker{
+    font-family:var(--sans);
+    letter-spacing:.35em;text-transform:uppercase;
+    font-size:.72rem;color:var(--gold);
+    margin-bottom:18px;
+  }
+  h1,h2{font-family:var(--serif);font-weight:400;color:var(--cream)}
+  h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:26px}
+  .script{font-family:var(--serif);font-style:italic;color:var(--gold-soft)}
+  p.story{
+    max-width:620px;font-size:1.05rem;color:var(--cream-dim);
+    margin:8px auto;
+  }
+  .divider{
+    width:70px;height:1px;margin:34px auto;
+    background:linear-gradient(90deg,transparent,var(--blue-dim),var(--gold),var(--blue-dim),transparent);
+    position:relative;
+  }
+  .divider::after{
+    content:'✦';position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%);
+    color:var(--gold);font-size:.8rem;background:transparent;
+  }
+
+  /* reveal-on-scroll */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.18s}.reveal.d2{transition-delay:.36s}
+  .reveal.d3{transition-delay:.54s}.reveal.d4{transition-delay:.72s}
+
+  /* ---------- hero ---------- */
+  #hero{
+    background:
+      radial-gradient(1200px 700px at 70% 15%,rgba(217,180,91,.10),transparent 60%),
+      radial-gradient(900px 600px at 20% 85%,rgba(90,110,200,.12),transparent 60%),
+      var(--navy);
+    overflow:hidden;
+  }
+  #hero::before,#hero::after{
+    content:'';position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;
+    animation:drift 14s ease-in-out infinite alternate;
+  }
+  #hero::before{width:420px;height:420px;background:rgba(217,180,91,.10);top:-120px;right:-80px}
+  #hero::after{width:360px;height:360px;background:rgba(110,140,235,.17);bottom:-100px;left:-60px;animation-delay:-7s}
+  #l4{color:#b9c6ec}
+  #messages{background:radial-gradient(820px 520px at 22% 28%,rgba(110,140,235,.09),transparent 65%)}
+  #calls{background:radial-gradient(820px 520px at 78% 30%,rgba(110,140,235,.08),transparent 65%)}
+  #nicknames{background:radial-gradient(700px 460px at 50% 20%,rgba(110,140,235,.07),transparent 65%)}
+  #distance{background:radial-gradient(900px 560px at 65% 45%,rgba(110,140,235,.10),transparent 65%)}
+  #nicknames .chip{border-color:var(--blue-dim);color:#cfd9f2}
+  .pin.ph{fill:var(--blue)}
+  .pin-ring.ph{stroke:var(--blue)}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,-30px) scale(1.12)}}
+
+  .hero-line{
+    font-family:var(--serif);
+    font-size:clamp(2.1rem,6vw,4.2rem);
+    min-height:1.3em;
+    color:var(--cream);
+  }
+  .hero-sub{
+    font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.05rem,2.6vw,1.6rem);
+    color:var(--gold-soft);
+    min-height:1.6em;margin-top:22px;
+  }
+  .caret{display:inline-block;width:2px;height:1em;background:var(--gold);
+    vertical-align:-.12em;margin-left:4px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  #startBtn{
+    margin-top:46px;opacity:0;transform:translateY(16px);
+    transition:opacity 1.2s ease,transform 1.2s ease,box-shadow .3s ease;
+    pointer-events:none;
+    font-family:var(--sans);font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--navy);background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+    border:none;border-radius:999px;padding:16px 38px;cursor:pointer;
+  }
+  #startBtn.show{opacity:1;transform:none;pointer-events:auto}
+  #startBtn:hover{box-shadow:0 0 34px rgba(217,180,91,.45)}
+  .scroll-hint{
+    position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+    color:var(--gold-dim);font-size:1.3rem;animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+
+  /* ---------- timeline ---------- */
+  .timeline{max-width:560px;margin:30px auto 0;text-align:left;position:relative;padding-left:34px}
+  .timeline::before{
+    content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,transparent,var(--gold-dim) 20%,var(--blue-dim) 50%,var(--gold-dim) 80%,transparent);
+  }
+  .t-item{position:relative;margin:26px 0;opacity:0;transform:translateX(-14px);transition:all .9s ease}
+  .t-item.in{opacity:1;transform:none}
+  .t-item::before{
+    content:'';position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;
+    background:var(--navy);border:2px solid var(--gold);
+    box-shadow:0 0 12px rgba(142,166,224,.55);
+  }
+  .t-item .t-date{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+  .t-item p{color:var(--cream-dim);font-size:1.05rem;margin-top:4px}
+
+  /* ---------- chat ---------- */
+  .chat{
+    width:min(420px,92vw);margin:26px auto 0;text-align:left;
+    background:var(--navy-2);border:1px solid rgba(217,180,91,.22);
+    border-radius:22px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .chat-head{
+    display:flex;align-items:center;gap:12px;padding:14px 18px;
+    border-bottom:1px solid rgba(142,166,224,.22);
+    background:linear-gradient(90deg,rgba(61,90,168,.20),rgba(217,180,91,.06));
+  }
+  .chat-ava{
+    width:40px;height:40px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,var(--gold-soft),#8a6d2f);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);color:var(--navy);font-size:1.1rem;
+  }
+  .chat-head .u{font-weight:600;font-size:.95rem}
+  .chat-head .s{font-size:.72rem;color:var(--cream-dim)}
+  .chat-body{padding:18px 16px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+  .bub{
+    max-width:78%;padding:10px 15px;border-radius:18px;font-size:.92rem;
+    opacity:0;transform:translateY(12px);transition:all .6s ease;
+  }
+  .bub.in{opacity:1;transform:none}
+  .bub.them{align-self:flex-start;background:linear-gradient(150deg,#1b2a55,#182347);
+    border:1px solid rgba(142,166,224,.25);border-bottom-left-radius:5px;color:var(--cream)}
+  .bub.me{align-self:flex-end;background:linear-gradient(135deg,#3a2f14,#4d3d18);
+    border:1px solid rgba(217,180,91,.35);border-bottom-right-radius:5px;color:var(--gold-soft)}
+  .bub.typing{display:flex;gap:5px;align-items:center;padding:14px 18px}
+  .bub.typing i{width:7px;height:7px;border-radius:50%;background:var(--cream-dim);animation:ty 1.2s infinite}
+  .bub.typing i:nth-child(2){animation-delay:.2s}.bub.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes ty{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+
+  /* ---------- video call ---------- */
+  .phone{
+    width:min(300px,80vw);margin:30px auto 0;
+    background:var(--navy-2);border:1px solid rgba(217,180,91,.25);
+    border-radius:36px;padding:16px;
+    box-shadow:0 30px 70px rgba(0,0,0,.5);
+  }
+  .phone .notch{width:90px;height:6px;border-radius:3px;background:rgba(246,239,227,.15);margin:2px auto 14px}
+  .screen{
+    border-radius:24px;overflow:hidden;
+    background:linear-gradient(160deg,#141c3f,#0d1330 70%);
+    padding:26px 18px;position:relative;
+  }
+  .screen .who{font-family:var(--serif);font-size:1.25rem;color:var(--cream)}
+  .screen .status{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+  .call-timer{
+    font-variant-numeric:tabular-nums;
+    font-size:2rem;font-family:var(--serif);color:var(--gold-soft);
+    margin:22px 0 6px;text-shadow:0 0 24px rgba(217,180,91,.35);
+  }
+  .call-btns{display:flex;justify-content:center;gap:18px;margin-top:20px}
+  .call-btns span{
+    width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:1.15rem;background:rgba(246,239,227,.08);border:1px solid rgba(246,239,227,.15);
+  }
+  .call-btns span.end{background:#7c2434;border-color:#a03349}
+  .pulse-ring{position:absolute;top:22px;right:20px;width:10px;height:10px;border-radius:50%;
+    background:#e05656;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,86,86,.6)}100%{box-shadow:0 0 0 12px rgba(224,86,86,0)}}
+
+  /* ---------- teacher × engineer ---------- */
+  .duo{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;margin-top:20px;max-width:860px}
+  .role-card{
+    flex:1 1 260px;max-width:340px;
+    background:var(--navy-2);border:1px solid rgba(217,180,91,.2);
+    border-radius:20px;padding:30px 24px;
+  }
+  .role-card .icon{font-size:2.2rem}
+  .role-card h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:10px 0 16px;color:var(--gold-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{
+    font-size:.82rem;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--gold-dim);color:var(--cream-dim);
+    background:rgba(217,180,91,.06);
+    opacity:0;transform:scale(.8);transition:all .5s ease;
+  }
+  .chip.in{opacity:1;transform:none}
+  .compat{
+    flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  }
+  .gauge{position:relative;width:150px;height:150px}
+  .gauge svg{transform:rotate(-90deg)}
+  .gauge .num{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:2rem;color:var(--gold-soft);
+  }
+  .compat .lbl{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cream-dim)}
+  .x-mark{font-family:var(--serif);font-size:1.6rem;color:var(--gold)}
+
+  /* ---------- dogs ---------- */
+  .dogs{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+  .dog-card{
+    flex:1 1 240px;max-width:300px;border-radius:22px;padding:34px 24px;
+    position:relative;overflow:hidden;
+    border:1px solid rgba(217,180,91,.22);
+    transition:transform .4s ease,box-shadow .4s ease;
+  }
+  .dog-card:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(0,0,0,.45)}
+  .dog-card.sol{background:linear-gradient(170deg,#2a2210,#141021 75%)}
+  .dog-card.lune{background:linear-gradient(170deg,#131a3d,#0d1020 75%)}
+  .dog-ava{
+    width:96px;height:96px;border-radius:50%;margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;font-size:2.6rem;
+  }
+  .sol .dog-ava{background:radial-gradient(circle at 35% 30%,#f4d98b,#c99a35);box-shadow:0 0 34px rgba(233,180,76,.5)}
+  .lune .dog-ava{background:radial-gradient(circle at 35% 30%,#cdd6ff,#5a6aa8);box-shadow:0 0 34px rgba(140,160,255,.4)}
+  .dog-card h3{font-family:var(--serif);font-weight:400;font-size:1.7rem}
+  .sol h3{color:var(--sunflower)}
+  .lune h3{color:#aab8f0}
+  .dog-card .breed{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cream-dim);margin:4px 0 14px}
+  .dog-card p{font-size:.92rem;color:var(--cream-dim)}
+
+  /* ---------- family ---------- */
+  .fam-steps{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px;max-width:760px}
+  .fam-step{
+    flex:1 1 200px;max-width:240px;padding:22px 18px;border-radius:16px;
+    background:rgba(217,180,91,.05);border:1px solid rgba(217,180,91,.18);
+  }
+  .fam-step .em{font-size:1.7rem}
+  .fam-step h4{font-family:var(--serif);font-weight:400;color:var(--gold-soft);margin:8px 0 6px;font-size:1.05rem}
+  .fam-step p{font-size:.85rem;color:var(--cream-dim)}
+
+  /* ---------- home ---------- */
+  #home{
+    background:
+      radial-gradient(700px 420px at 50% 40%,rgba(217,180,91,.12),transparent 70%),
+      var(--navy);
+  }
+  .door{
+    width:120px;height:190px;margin:0 auto 34px;position:relative;
+    perspective:700px;
+  }
+  .door .frame{position:absolute;inset:0;border:2px solid var(--gold-dim);border-radius:8px 8px 0 0}
+  .door .panel{
+    position:absolute;inset:0;border-radius:6px 6px 0 0;
+    background:linear-gradient(150deg,#2b2313,#191423);
+    border:1px solid rgba(217,180,91,.3);
+    transform-origin:left center;transition:transform 2.4s cubic-bezier(.6,.05,.2,1);
+    display:flex;align-items:center;justify-content:flex-end;padding-right:12px;
+  }
+  .door .panel::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .door.open .panel{transform:rotateY(-105deg)}
+  .door .glow{
+    position:absolute;inset:4px;border-radius:6px 6px 0 0;
+    background:radial-gradient(circle at 50% 60%,rgba(246,225,170,.9),rgba(217,180,91,.25) 70%);
+    opacity:0;transition:opacity 2s ease 1s;
+  }
+  .door.open .glow{opacity:1}
+  .big-quote{
+    font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.5rem,4vw,2.6rem);color:var(--cream);
+    max-width:700px;margin:10px auto;
+  }
+  .big-quote em{color:var(--gold-soft)}
+
+  /* ---------- distance map ---------- */
+  .map-wrap{width:min(560px,94vw);margin:26px auto 0}
+  .map-wrap svg{width:100%;height:auto}
+  .route{
+    stroke:var(--gold);stroke-width:2;fill:none;
+    stroke-dasharray:6 8;
+    animation:flow 2.4s linear infinite;
+    filter:drop-shadow(0 0 6px rgba(217,180,91,.6));
+  }
+  @keyframes flow{to{stroke-dashoffset:-28}}
+  .pin{fill:var(--gold-soft)}
+  .pin-ring{fill:none;stroke:var(--gold);opacity:.8;animation:pulse2 2s infinite}
+  @keyframes pulse2{0%{r:6;opacity:.8}100%{r:20;opacity:0}}
+  .map-label{font-family:var(--sans);font-size:12px;fill:var(--cream)}
+  .map-sub{font-family:var(--sans);font-size:10px;fill:var(--cream-dim)}
+  .km{font-family:var(--serif);font-style:italic;fill:var(--gold-soft);font-size:13px}
+
+  /* ---------- countdown ---------- */
+  .clock{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:34px 0 10px}
+  .unit{
+    min-width:92px;padding:20px 12px;border-radius:16px;
+    background:var(--navy-2);border:1px solid rgba(217,180,91,.25);
+  }
+  .unit .n{
+    font-family:var(--serif);font-size:clamp(2rem,6vw,3rem);
+    color:var(--gold-soft);font-variant-numeric:tabular-nums;
+    text-shadow:0 0 26px rgba(217,180,91,.3);
+  }
+  .unit .l{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);margin-top:4px}
+  #arriveNote{display:none;margin-top:20px;font-family:var(--serif);font-style:italic;
+    font-size:1.5rem;color:var(--gold-soft)}
+
+  /* ---------- letters ---------- */
+  .letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;
+    max-width:860px;width:100%;margin:30px auto 0}
+  .letter-card{
+    background:var(--navy-2);border:1px solid rgba(217,180,91,.22);
+    border-radius:18px;padding:28px 20px;cursor:pointer;
+    transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .letter-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .letter-card .env{font-size:1.9rem}
+  .letter-card h4{font-family:var(--serif);font-weight:400;font-size:1.12rem;margin-top:10px;color:var(--cream)}
+  .letter-card p{font-size:.8rem;color:var(--gold);margin-top:6px;letter-spacing:.08em}
+  .letter-card.special{border-color:var(--gold);box-shadow:0 0 26px rgba(217,180,91,.18)}
+  .letter-card.special h4{color:var(--gold-soft)}
+
+  /* ---------- modal ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:60;display:none;
+    align-items:center;justify-content:center;padding:22px;
+    background:rgba(6,9,22,.82);backdrop-filter:blur(6px);
+  }
+  .modal.open{display:flex;animation:fadeIn .4s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal-card{
+    max-width:520px;width:100%;max-height:82vh;overflow-y:auto;
+    background:linear-gradient(170deg,#171f42,#0e1430);
+    border:1px solid rgba(217,180,91,.35);border-radius:20px;
+    padding:38px 30px;position:relative;
+    animation:riseIn .5s ease;
+  }
+  @keyframes riseIn{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+  .modal-card h3{font-family:var(--serif);font-weight:400;color:var(--gold-soft);font-size:1.4rem;margin-bottom:16px}
+  .modal-card p{color:var(--cream-dim);font-size:.98rem;margin-bottom:12px}
+  .modal-card .sig{font-family:var(--serif);font-style:italic;color:var(--gold);text-align:right;margin-top:18px}
+  .modal-close{
+    position:absolute;top:12px;right:14px;background:none;border:none;
+    color:var(--cream-dim);font-size:1.4rem;cursor:pointer;
+  }
+  .modal-close:hover{color:var(--gold)}
+
+  /* ---------- final ---------- */
+  #final{background:linear-gradient(180deg,var(--navy),#070b1c)}
+  .final-line{
+    font-family:var(--serif);font-size:clamp(1.4rem,3.6vw,2.3rem);
+    color:var(--cream);margin:14px 0;opacity:0;transform:translateY(20px);
+    transition:all 1.4s ease;
+  }
+  .final-line.in{opacity:1;transform:none}
+  #sig{
+    font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,4vw,2.6rem);
+    color:var(--gold-soft);margin-top:34px;opacity:0;transition:opacity 2s ease;
+    text-shadow:0 0 30px rgba(217,180,91,.4);
+  }
+  #sig.in{opacity:1}
+  .hidden-trigger{
+    margin-top:60px;background:none;border:none;color:rgba(246,239,227,.28);
+    font-size:1.2rem;cursor:pointer;letter-spacing:.5em;transition:color .4s;
+  }
+  .hidden-trigger:hover{color:var(--gold)}
+
+  /* hidden section */
+  #secretSection{display:none;background:#070b1c}
+  #secretSection.show{display:flex}
+  .secret-list{max-width:600px;margin:24px auto 0;text-align:left}
+  .secret-list li{
+    list-style:none;padding:16px 0;border-bottom:1px solid rgba(217,180,91,.15);
+    color:var(--cream-dim);font-size:1rem;
+  }
+  .secret-list li b{color:var(--gold-soft);font-family:var(--serif);font-weight:400}
+
+  /* ---------- easter egg UI ---------- */
+  #sunflowerBtn{
+    position:fixed;bottom:22px;right:22px;z-index:50;
+    width:52px;height:52px;border-radius:50%;border:1px solid rgba(233,180,76,.4);
+    background:rgba(11,16,38,.8);font-size:1.5rem;cursor:pointer;
+    transition:transform .3s ease;backdrop-filter:blur(4px);
+  }
+  #sunflowerBtn:hover{transform:scale(1.12) rotate(12deg)}
+  #sunflowerBtn.pop{animation:pop .4s ease}
+  @keyframes pop{50%{transform:scale(1.35) rotate(20deg)}}
+
+  .toast{
+    position:fixed;bottom:90px;right:22px;z-index:70;max-width:320px;
+    background:linear-gradient(150deg,#2a2210,#171226);
+    border:1px solid var(--gold);border-radius:14px;padding:18px 20px;
+    color:var(--cream);font-size:.92rem;
+    opacity:0;transform:translateY(16px);transition:all .6s ease;pointer-events:none;
+    box-shadow:0 14px 40px rgba(0,0,0,.5);
+  }
+  .toast.show{opacity:1;transform:none}
+  .toast .t-title{font-family:var(--serif);color:var(--gold-soft);margin-bottom:6px}
+
+  /* hidden Mrs Grace page */
+  #graceOverlay{
+    position:fixed;inset:0;z-index:90;display:none;
+    align-items:center;justify-content:center;text-align:center;padding:26px;
+    background:radial-gradient(900px 600px at 50% 30%,rgba(217,180,91,.16),transparent 65%),#070a18;
+  }
+  #graceOverlay.open{display:flex;animation:fadeIn .8s ease}
+  #graceOverlay h2{font-size:clamp(2.4rem,7vw,4.5rem);color:var(--gold-soft)}
+  #graceOverlay p{font-family:var(--serif);font-style:italic;color:var(--cream-dim);
+    max-width:560px;margin:20px auto;font-size:1.15rem}
+  #graceOverlay .close-g{margin-top:30px;background:none;border:1px solid var(--gold-dim);
+    color:var(--gold);border-radius:999px;padding:10px 26px;cursor:pointer;letter-spacing:.15em}
+
+  /* floating memory stars */
+  .mstar{
+    position:absolute;z-index:5;font-size:1.05rem;color:rgba(246,239,227,.0);
+    cursor:pointer;user-select:none;
+    text-shadow:0 0 12px rgba(217,180,91,.9);
+    animation:twinkle 3.4s ease-in-out infinite;
+    transition:color .5s;
+  }
+  .mstar::before{content:'✦';opacity:.14;transition:opacity .5s}
+  .mstar:hover::before{opacity:.9}
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(18deg)}}
+
+  @media (max-width:640px){
+    section{padding:70px 16px}
+    .compat{flex-basis:100%}
+    .gauge{width:120px;height:120px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.2s !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<main>
+
+  <!-- ══════════ 1. HERO ══════════ -->
+  <section id="hero">
+    <div class="hero-line"><span id="l1"></span><span class="caret" id="caret1"></span></div>
+    <div class="hero-sub" id="l2"></div>
+    <div class="hero-sub" id="l3" style="margin-top:8px"></div>
+    <div class="hero-sub" id="l4" style="margin-top:26px"></div>
+    <button id="startBtn">Start Our Story</button>
+    <div class="scroll-hint">⌄</div>
+  </section>
+
+  <!-- ══════════ 2. TIKTOK LIVE ══════════ -->
+  <section id="tiktok">
+    <div class="kicker reveal">September 21, 2026</div>
+    <h2 class="reveal d1">The Random TikTok Live</h2>
+    <div class="divider reveal d2"></div>
+    <div class="timeline">
+      <div class="t-item"><div class="t-date">That day</div><p>"I joined a live."</p></div>
+      <div class="t-item"><div class="t-date">Same live</div><p>"You joined a live."</p></div>
+      <div class="t-item"><div class="t-date">That night</div><p>"Neither of us knew our lives were about to change."</p></div>
+      <div class="t-item"><div class="t-date">Three lives deep</div><p>After that first live, we ended up in <span class="script">two more</span> together.<br>I kept sending you the links — and you kept joining.<br>My name in those lives was <span class="script">"engr 🇯🇵"</span>.</p></div>
+      <div class="t-item"><div class="t-date">Before bed</div><p>After the last live, you said goodnight…<br>and I couldn't let you go yet — <span class="script">"Wag ka muna matulog. Kain ka muna."</span><br>That small conversation, on September 21 itself, was really our first.</p></div>
+      <div class="t-item"><div class="t-date">Some time after</div><p>Your username said <span class="script">"mrzzgrc"</span>.<br>My brain said <span class="script">"Mrs. Grace."</span><br>And honestly? I'm glad it did.</p></div>
+    </div>
+    <span class="mstar" style="top:12%;left:14%" data-memory="The first night, I stayed on that live way longer than I meant to. I think we both did."></span>
+  </section>
+
+  <!-- ══════════ 3. FIRST MESSAGES ══════════ -->
+  <section id="messages">
+    <div class="kicker reveal">September 21, 2026 · the same night</div>
+    <h2 class="reveal d1">The First Messages</h2>
+    <p class="story reveal d2">No four days of waiting. The first messages came that same night — right after the last live ended. <span class="script">Exactly as it happened.</span></p>
+    <div class="chat reveal d2">
+      <div class="chat-head">
+        <div class="chat-ava">G</div>
+        <div><div class="u">mrzzgrc</div><div class="s">Active now · TikTok</div></div>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="bub them">Maya ulet!! Goodnight</div>
+        <div class="bub me">Wag ka muna matulog. Kain ka muna.</div>
+        <div class="bub them">Ay yan gusto ko e, maalaga.</div>
+        <div class="bub me">HAHAHA aba kaw na yan eh.</div>
+        <div class="bub them">Grabe ang bitaw Hahhaahah</div>
+        <div class="bub me">Kilig ka naman. ok lang yan ako mismo kinikilig eh HHAHA</div>
+        <div class="bub them">Parang sobra sa tulog to ha.</div>
+        <div class="bub me">Kulang nga eh. Nagising ako sa alarm na di dapat kasi wala akong pasok.</div>
+        <div class="bub me">De seryoso, kain ka muna. di talaga ko nagpapakilig.</div>
+        <div class="bub them">Kain ka na baby</div>
+        <div class="bub me">Kaon ka na lab</div>
+        <div class="bub them">Okay po.</div>
+        <div class="bub me">Yong tawa ko dito nasakit tagiliran ko. Sign of aging.</div>
+        <div class="bub them">Grabe kiligin ay.</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p class="story reveal">"Some conversations feel forced."<br><span class="script">"Ours felt familiar."</span></p>
+    <span class="mstar" style="bottom:10%;right:12%" data-memory="I re-read our first chat that night. Ten times. I couldn't stop smiling."></span>
+  </section>
+
+  <!-- ══════════ 4. VIDEO CALL ERA ══════════ -->
+  <section id="calls">
+    <div class="kicker reveal">October 2026</div>
+    <h2 class="reveal d1">A Screen Between Us</h2>
+    <p class="story reveal d2">By late September we had moved to Instagram — my name there <span class="script">engr 🇯🇵</span>, yours <span class="script">mauiang</span>.<br>Then came the video calls. Almost every day. Japan and the Philippines are only one hour apart — near enough that your good morning arrived almost the same time as mine. And somehow, our hearts kept the same time anyway.</p>
+    <div class="phone reveal d2">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="pulse-ring"></div>
+        <div class="who">mauiang ♥</div>
+        <div class="status">Video call · connecting…</div>
+        <div class="call-timer" id="callTimer">00:00:00</div>
+        <div style="font-size:.72rem;color:var(--cream-dim)">today's call · day 23 of 23</div>
+        <div class="call-btns"><span>🎙️</span><span>📷</span><span class="end">📞</span></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p class="story reveal">"Somewhere between good morning and good night,<br><span class="script">you became my favorite person.</span>"</p>
+    <span class="mstar" style="top:16%;right:10%" data-memory="The time we both forgot the call was running and fell asleep on camera. Best silence I ever heard."></span>
+  </section>
+
+  <!-- ══════════ 4b. THE NICKNAMES ══════════ -->
+  <section id="nicknames">
+    <div class="kicker reveal">Somewhere along the way</div>
+    <h2 class="reveal d1">The Names We Changed</h2>
+    <p class="story reveal d2">On Instagram I was <span class="script">engr 🇯🇵</span> and you were <span class="script">mauiang</span>.<br>Then, somewhere between the good mornings and good nights, the names quietly changed — and neither of us ever went back.</p>
+    <div class="duo reveal d2">
+      <div class="role-card">
+        <div class="icon">💛</div>
+        <h3>What she calls me</h3>
+        <div class="chips"><span class="chip" style="font-size:1.15rem">Loveyyy</span></div>
+      </div>
+      <div class="compat"><span class="x-mark">❤️</span></div>
+      <div class="role-card">
+        <div class="icon">💛</div>
+        <h3>What I call her</h3>
+        <div class="chips"><span class="chip" style="font-size:1.15rem">Babyyy</span></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p class="story reveal">You don't nickname someone by accident.<br><span class="script">It means the name stopped being enough.</span></p>
+    <span class="mstar" style="top:15%;right:9%" data-memory="The first time you called me 'Loveyyy', I stared at the screen for a full minute before replying."></span>
+  </section>
+
+  <!-- ══════════ 5. TEACHER × ENGINEER ══════════ -->
+  <section id="duo">
+    <div class="kicker reveal">Two worlds</div>
+    <h2 class="reveal d1">Teacher × Engineer</h2>
+    <p class="story reveal d2">She teaches little minds in the Philippines. An engineer in Japan builds things. Neither expected the other to change everything.</p>
+    <div class="duo reveal d2">
+      <div class="role-card">
+        <div class="icon">🍎</div>
+        <h3>The Teacher</h3>
+        <div class="chips">
+          <span class="chip">Caring</span><span class="chip">Patient</span>
+          <span class="chip">Inspiring</span><span class="chip">🇵🇭 Philippines</span>
+        </div>
+      </div>
+      <div class="compat">
+        <div class="gauge">
+          <svg width="100%" height="100%" viewBox="0 0 150 150">
+            <circle cx="75" cy="75" r="64" fill="none" stroke="rgba(217,180,91,.15)" stroke-width="8"/>
+            <circle id="gaugeArc" cx="75" cy="75" r="64" fill="none" stroke="url(#gg)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+            <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e6c987"/><stop offset=".55" stop-color="#e9b44c"/><stop offset="1" stop-color="#8ea6e0"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="num"><span id="gaugeNum">0</span>%</div>
+        </div>
+        <div class="lbl">Compatibility</div>
+      </div>
+      <div class="role-card">
+        <div class="icon">⚙️</div>
+        <h3>The Engineer</h3>
+        <div class="chips">
+          <span class="chip">Curious</span><span class="chip">Logical</span>
+          <span class="chip">🇯🇵 Working in Japan</span>
+          <span class="chip">Accidentally called you Mrs. Grace</span>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p class="story reveal">Logic meets heart — and the math checks out: <span class="script">100%.</span></p>
+  </section>
+
+  <!-- ══════════ 6. THE DOGS ══════════ -->
+  <section id="dogs">
+    <div class="kicker reveal">Bonus members of the family</div>
+    <h2 class="reveal d1">The Package Deal</h2>
+    <p class="story reveal d2">Because falling in love with you meant falling for three hearts at once.</p>
+    <div class="dogs reveal d2">
+      <div class="dog-card sol">
+        <div class="dog-ava">
+          <svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true">
+            <ellipse cx="21" cy="48" rx="13" ry="23" fill="#6f4a2b" transform="rotate(14 21 48)"/>
+            <ellipse cx="79" cy="48" rx="13" ry="23" fill="#6f4a2b" transform="rotate(-14 79 48)"/>
+            <circle cx="50" cy="52" r="30" fill="#a9744f"/>
+            <circle cx="37" cy="28" r="9" fill="#b98159"/>
+            <circle cx="50" cy="24" r="10" fill="#b98159"/>
+            <circle cx="63" cy="28" r="9" fill="#b98159"/>
+            <ellipse cx="50" cy="66" rx="17" ry="13" fill="#e3c39d"/>
+            <circle cx="39" cy="49" r="4.4" fill="#2a1c10"/>
+            <circle cx="61" cy="49" r="4.4" fill="#2a1c10"/>
+            <circle cx="40.6" cy="47.4" r="1.5" fill="#fff"/>
+            <circle cx="62.6" cy="47.4" r="1.5" fill="#fff"/>
+            <ellipse cx="50" cy="61" rx="5.5" ry="4.2" fill="#33231a"/>
+            <path d="M50 65 v4 M50 69 q-5 4 -9 1 M50 69 q5 4 9 1" stroke="#33231a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="50" cy="74" rx="4" ry="5" fill="#e2798f"/>
+          </svg>
+        </div>
+        <h3>Sol</h3>
+        <div class="breed">Male · Lhasa Apso · Boy of the Sun</div>
+        <p>The little boy of the house — big personality, shiny brown coat, and a tongue that's always ready for a hug. Named for the sun. ☀️</p>
+      </div>
+      <div class="dog-card lune">
+        <div class="dog-ava">
+          <svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true">
+            <ellipse cx="21" cy="48" rx="13" ry="23" fill="#6f4a2b" transform="rotate(14 21 48)"/>
+            <ellipse cx="79" cy="48" rx="13" ry="23" fill="#6f4a2b" transform="rotate(-14 79 48)"/>
+            <circle cx="50" cy="52" r="30" fill="#a9744f"/>
+            <circle cx="37" cy="28" r="9" fill="#b98159"/>
+            <circle cx="50" cy="24" r="10" fill="#b98159"/>
+            <circle cx="63" cy="28" r="9" fill="#b98159"/>
+            <ellipse cx="50" cy="66" rx="17" ry="13" fill="#e3c39d"/>
+            <circle cx="39" cy="49" r="4.4" fill="#2a1c10"/>
+            <circle cx="61" cy="49" r="4.4" fill="#2a1c10"/>
+            <circle cx="40.6" cy="47.4" r="1.5" fill="#fff"/>
+            <circle cx="62.6" cy="47.4" r="1.5" fill="#fff"/>
+            <path d="M34 44 q5 -4 10 0 M56 44 q5 -4 10 0" stroke="#33231a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="50" cy="61" rx="5.5" ry="4.2" fill="#33231a"/>
+            <path d="M50 65 v4 M50 69 q-5 4 -9 1 M50 69 q5 4 9 1" stroke="#33231a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <g transform="translate(27,20) rotate(-18)">
+              <path d="M0 6 L-13 0 L-13 13 Z" fill="#e08fa5"/>
+              <path d="M0 6 L13 0 L13 13 Z" fill="#e08fa5"/>
+              <circle cx="0" cy="6" r="4.5" fill="#c96f88"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Luna</h3>
+        <div class="breed">Female · Lhasa Apso · Girl of the Moon</div>
+        <p>Soft, quiet, always close — the girl with the fluffiest brown fur and a bow she refuses to take off. Named for the moon. 🌙</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p class="story reveal">"I thought I was falling in love with one person."<br><span class="script">"Turns out there were two more hearts waiting for me."</span></p>
+    <span class="mstar" style="top:14%;left:10%" data-memory="The day Sol and Luna finally decided I was allowed to exist. It took exactly one treat."></span>
+  </section>
+
+  <!-- ══════════ 7. FAMILY ══════════ -->
+  <section id="family">
+    <div class="kicker reveal">November 2026</div>
+    <h2 class="reveal d1">When It Became Serious</h2>
+    <p class="story reveal d2">"Meeting family changes everything."</p>
+    <div class="fam-steps reveal d2">
+      <div class="fam-step"><div class="em">🤝</div><h4>Two families</h4><p>Mine in Batangas, yours in Cavite. I'm the one living far from mine, in Japan — until the day our two families finally met.</p></div>
+      <div class="fam-step"><div class="em">💬</div><h4>The introductions</h4><p>We told them about us. They smiled — the good kind of smile.</p></div>
+      <div class="fam-step"><div class="em">🏡</div><h4>One family</h4><p>Somewhere between those conversations, "us" became "we."</p></div>
+    </div>
+    <div class="divider"></div>
+    <p class="story reveal"><span class="script">You don't introduce someone to your family by accident.<br>Not when it's the right person.</span></p>
+  </section>
+
+  <!-- ══════════ 8. HOME ══════════ -->
+  <section id="home">
+    <div class="kicker reveal">December 3, 2026</div>
+    <div class="door reveal d1" id="homeDoor">
+      <div class="glow"></div>
+      <div class="frame"></div>
+      <div class="panel"></div>
+    </div>
+    <p class="big-quote reveal d2">"One day I opened my door."</p>
+    <p class="big-quote reveal d3">"And suddenly <em>it felt like home.</em>"</p>
+    <div class="divider reveal d3"></div>
+    <p class="story reveal d4">It wasn't the house that changed that day.<br>It was every room after it — because you were in it.<br><span class="script">Sol, Luna, and you. That's my whole world in one doorway.</span></p>
+  </section>
+
+  <!-- ══════════ 9. DISTANCE ══════════ -->
+  <section id="distance">
+    <div class="kicker reveal">Japan ↔ Philippines</div>
+    <h2 class="reveal d1">Miles Apart, Heart to Heart</h2>
+    <div class="map-wrap reveal d2">
+      <svg viewBox="0 0 560 300" role="img" aria-label="Animated map showing connection between Japan and the Philippines">
+        <!-- stylized islands -->
+        <path d="M400 60 q28 -18 44 4 q16 20 -6 34 q-20 12 -38 -4 q-14 -16 0 -34z" fill="rgba(217,180,91,.16)" stroke="rgba(217,180,91,.4)"/>
+        <path d="M120 200 q14 -10 24 2 q10 12 -2 22 q-12 8 -22 -2 q-8 -12 0 -22z" fill="rgba(217,180,91,.16)" stroke="rgba(217,180,91,.4)"/>
+        <path d="M150 226 q10 -6 16 2 q6 8 -2 14 q-8 5 -14 -2 q-5 -8 0 -14z" fill="rgba(217,180,91,.16)" stroke="rgba(217,180,91,.4)"/>
+        <!-- route -->
+        <path id="routePath" class="route" d="M420 78 Q 300 40 180 210"/>
+        <!-- pins -->
+        <circle class="pin-ring" cx="420" cy="78" r="6"/>
+        <circle class="pin" cx="420" cy="78" r="5"/>
+        <circle class="pin-ring ph" cx="170" cy="218" r="6" style="animation-delay:1s"/>
+        <circle class="pin ph" cx="170" cy="218" r="5"/>
+        <text class="map-label" x="420" y="58" text-anchor="middle">🇯🇵 Japan</text>
+        <text class="map-sub" x="420" y="104" text-anchor="middle">where I work</text>
+        <text class="map-label" x="170" y="252" text-anchor="middle">🇵🇭 Philippines</text>
+        <text class="map-sub" x="170" y="270" text-anchor="middle">where you teach</text>
+        <text class="km" x="300" y="112" text-anchor="middle">~4,700 km… and 0 km in our hearts</text>
+      </svg>
+    </div>
+    <div class="divider"></div>
+    <p class="story reveal">"Distance never stopped us."<br><span class="script">It only taught me how much you're worth crossing for.</span></p>
+    <span class="mstar" style="top:20%;left:8%" data-memory="One hour is the only number between us — and even that feels like nothing next to our connection."></span>
+  </section>
+
+  <!-- ══════════ 10. COUNTDOWN ══════════ -->
+  <section id="countdown">
+    <div class="kicker reveal">December 23, 2026</div>
+    <h2 class="reveal d1">The Countdown</h2>
+    <p class="story reveal d2">"Every second brings me closer to seeing you again."</p>
+    <div class="clock reveal d2">
+      <div class="unit"><div class="n" id="cdD">--</div><div class="l">Days</div></div>
+      <div class="unit"><div class="n" id="cdH">--</div><div class="l">Hours</div></div>
+      <div class="unit"><div class="n" id="cdM">--</div><div class="l">Minutes</div></div>
+      <div class="unit"><div class="n" id="cdS">--</div><div class="l">Seconds</div></div>
+    </div>
+    <div id="arriveNote">…and now? Now I just get to hold you. ❤️</div>
+    <div class="divider"></div>
+    <p class="story reveal">December 21 makes three months of us. December 23 makes us whole again.<br><span class="script">Every tick is a step toward you.</span></p>
+  </section>
+
+  <!-- ══════════ 11. SECRET LETTERS ══════════ -->
+  <section id="letters">
+    <div class="kicker reveal">For the days I can't be there</div>
+    <h2 class="reveal d1">Secret Letters</h2>
+    <p class="story reveal d2">Open one whenever you need it. They're always here for you.</p>
+    <div class="letters reveal d2">
+      <div class="letter-card" data-letter="sad"><div class="env">💌</div><h4>Open when you're sad</h4><p>— tap to open —</p></div>
+      <div class="letter-card" data-letter="miss"><div class="env">💌</div><h4>Open when you miss me</h4><p>— tap to open —</p></div>
+      <div class="letter-card" data-letter="stress"><div class="env">💌</div><h4>Open when you're stressed</h4><p>— tap to open —</p></div>
+      <div class="letter-card" data-letter="hug"><div class="env">💌</div><h4>Open when you need a hug</h4><p>— tap to open —</p></div>
+      <div class="letter-card" data-letter="sleep"><div class="env">💌</div><h4>Open when you can't sleep</h4><p>— tap to open —</p></div>
+      <div class="letter-card" data-letter="proud"><div class="env">💌</div><h4>Open when you're proud of yourself</h4><p>— tap to open —</p></div>
+      <div class="letter-card" data-letter="doubt"><div class="env">💌</div><h4>Open when you doubt us</h4><p>— tap to open —</p></div>
+      <div class="letter-card" data-letter="promise"><div class="env">💌</div><h4>The Promise Letter</h4><p>— tap to open —</p></div>
+      <div class="letter-card special" data-letter="anniv"><div class="env">🎂</div><h4>Open on December 21</h4><p>— our 3rd monthiversary —</p></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 12. FINAL ══════════ -->
+  <section id="final">
+    <div class="final-line" data-fl>September 21, 2026.</div>
+    <div class="final-line" data-fl>A random TikTok live.</div>
+    <div class="final-line" data-fl>That's all it took.</div>
+    <div class="final-line" data-fl>Thank you for joining.</div>
+    <div id="sig">Love, Julie ❤️</div>
+    <button class="hidden-trigger" id="secretTrigger" title="there's more">· · ·</button>
+  </section>
+
+  <!-- ══════════ HIDDEN SECTION ══════════ -->
+  <section id="secretSection">
+    <div class="kicker reveal in">Just between us</div>
+    <h2>Things I Never Told You</h2>
+    <ul class="secret-list">
+      <li><b>01.</b> The day after the live, I checked TikTok every hour hoping your name would pop up. I never told you that.</li>
+      <li><b>02.</b> "Mrs. Grace" started as a joke — but somewhere around the hundredth video call, it stopped being a joke. You're the only person I'd want to be mistaken for, forever.</li>
+      <li><b>03.</b> I learned a few words in a language I don't speak yet, just so I could understand your laughs on call.</li>
+      <li><b>04.</b> Sol and Luna passed the "I like Julie" test before you even asked me to believe it.</li>
+      <li><b>05.</b> December 23 isn't just the day I see you again. It's the day the countdown ends and the real story starts.</li>
+    </ul>
+    <p class="story" style="margin-top:30px"><span class="script">— Julie</span></p>
+  </section>
+
+</main>
+
+<!-- ══════════ MODALS & OVERLAYS ══════════ -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="modal-close" aria-label="Close">✕</button>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="sig" id="modalSig"></div>
+  </div>
+</div>
+
+<div id="graceOverlay">
+  <div>
+    <div class="kicker">unlocked</div>
+    <h2>Mrs. Grace</h2>
+    <p>The title I never expected to earn,<br>but would happily wear for the rest of my life.<br><br>
+    It started as a typo in a username.<br>It became the name of my future.</p>
+    <p style="font-family:var(--serif);font-style:italic;color:var(--gold)">— always your Julie ❤️</p>
+    <button class="close-g" id="closeGrace">back to our story</button>
+  </div>
+</div>
+
+<button id="sunflowerBtn" title="🌻" aria-label="sunflower">🌻</button>
+<div class="toast" id="toast"><div class="t-title" id="toastTitle"></div><div id="toastBody"></div></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- floating particles ---------- */
+  var cv=document.getElementById('particles'),ctx=cv.getContext('2d'),P=[];
+  function sizeCv(){cv.width=innerWidth;cv.height=innerHeight;}
+  sizeCv();addEventListener('resize',sizeCv);
+  var N=Math.min(70,Math.floor(innerWidth/18));
+  for(var i=0;i<N;i++){P.push({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:Math.random()*2.2+.6,
+    vx:(Math.random()-.5)*.22,vy:-(Math.random()*.3+.08),
+    a:Math.random()*.5+.15,tw:Math.random()*Math.PI*2,
+    c:Math.random()<.3?'142,166,224':'217,180,91'
+  });}
+  (function drawP(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(var i=0;i<P.length;i++){var p=P[i];
+      p.x+=p.vx;p.y+=p.vy;p.tw+=.02;
+      if(p.y<-10){p.y=cv.height+10;p.x=Math.random()*cv.width;}
+      if(p.x<-10)p.x=cv.width+10;if(p.x>cv.width+10)p.x=-10;
+      var al=p.a*(0.6+0.4*Math.sin(p.tw));
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
+      ctx.fillStyle='rgba('+p.c+','+al.toFixed(3)+')';ctx.fill();
+    }
+    requestAnimationFrame(drawP);
+  })();
+
+  /* ---------- hero typewriter ---------- */
+  function type(el,text,speed,done){
+    var i=0;
+    (function step(){
+      if(i<=text.length){el.textContent=text.slice(0,i++);setTimeout(step,speed);}
+      else if(done)done();
+    })();
+  }
+  var c1=document.getElementById('caret1');
+  type(document.getElementById('l1'),'To Mrs. Grace',95,function(){
+    setTimeout(function(){
+      c1.style.display='none';
+      type(document.getElementById('l2'),'…or so I thought.',70,function(){
+        setTimeout(function(){
+          type(document.getElementById('l3'),'Because your TikTok username fooled me.',55,function(){
+            setTimeout(function(){
+              type(document.getElementById('l4'),'The best misunderstanding of my life.',55,function(){
+                setTimeout(function(){document.getElementById('startBtn').classList.add('show');},700);
+              });
+            },900);
+          });
+        },900);
+      });
+    },1600);
+  });
+  document.getElementById('startBtn').addEventListener('click',function(){
+    document.getElementById('tiktok').scrollIntoView({behavior:'smooth'});
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.18});
+  document.querySelectorAll('.reveal,.t-item,.chip,.final-line').forEach(function(el){io.observe(el);});
+
+  /* door opens when home section is seen */
+  var doorIO=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){
+      document.getElementById('homeDoor').classList.add('open');doorIO.disconnect();}});
+  },{threshold:.5});
+  doorIO.observe(document.getElementById('home'));
+
+  /* ---------- chat bubbles ---------- */
+  var chatIO=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      chatIO.disconnect();
+      var bub=document.querySelectorAll('#chatBody .bub'),d=400;
+      bub.forEach(function(b){setTimeout(function(){b.classList.add('in');},d);d+=650;});
+    });
+  },{threshold:.35});
+  chatIO.observe(document.getElementById('chatBody'));
+
+  /* ---------- call timer ---------- */
+  var callSecs=2*3600+14*60+36,ctEl=document.getElementById('callTimer');
+  function pad(n){return (n<10?'0':'')+n;}
+  function tickCall(){
+    callSecs++;
+    var h=Math.floor(callSecs/3600),m=Math.floor(callSecs%3600/60),s=callSecs%60;
+    ctEl.textContent=pad(h)+':'+pad(m)+':'+pad(s);
+  }
+  setInterval(tickCall,1000);tickCall();
+
+  /* ---------- compatibility gauge ---------- */
+  var gaugeIO=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      gaugeIO.disconnect();
+      var arc=document.getElementById('gaugeArc'),num=document.getElementById('gaugeNum');
+      var C=402,start=null;
+      function anim(ts){
+        if(!start)start=ts;
+        var pr=Math.min((ts-start)/1800,1);
+        var eased=1-Math.pow(1-pr,3);
+        arc.style.strokeDashoffset=(C*(1-eased)).toFixed(1);
+        num.textContent=Math.round(eased*100);
+        if(pr<1)requestAnimationFrame(anim);
+      }
+      requestAnimationFrame(anim);
+    });
+  },{threshold:.4});
+  gaugeIO.observe(document.getElementById('gaugeArc'));
+
+  /* chips pop in with slight delay after section reveal */
+  var chipIO=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      chipIO.unobserve(e.target);
+      var chips=e.target.querySelectorAll('.chip'),d=150;
+      chips.forEach(function(c){setTimeout(function(){c.classList.add('in');},d);d+=180;});
+    });
+  },{threshold:.3});
+  document.querySelectorAll('.role-card').forEach(function(el){chipIO.observe(el);});
+
+  /* ---------- countdown ---------- */
+  var target=new Date(2026,11,23,0,0,0).getTime();
+  function tickCd(){
+    var now=Date.now(),diff=target-now;
+    if(diff<=0){
+      ['cdD','cdH','cdM','cdS'].forEach(function(id){document.getElementById(id).textContent='00';});
+      document.getElementById('arriveNote').style.display='block';
+      return;
+    }
+    var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),
+        m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+    document.getElementById('cdD').textContent=pad(d);
+    document.getElementById('cdH').textContent=pad(h);
+    document.getElementById('cdM').textContent=pad(m);
+    document.getElementById('cdS').textContent=pad(s);
+  }
+  setInterval(tickCd,1000);tickCd();
+
+  /* ---------- modal system ---------- */
+  var modal=document.getElementById('modal'),
+      mTitle=document.getElementById('modalTitle'),
+      mBody=document.getElementById('modalBody'),
+      mSig=document.getElementById('modalSig');
+  function openModal(title,htmlParas,sig){
+    mTitle.textContent=title;
+    mBody.innerHTML=htmlParas.map(function(p){return '<p>'+p+'</p>';}).join('');
+    mSig.textContent=sig||'';
+    modal.classList.add('open');
+  }
+  modal.querySelector('.modal-close').addEventListener('click',function(){modal.classList.remove('open');});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape'){modal.classList.remove('open');document.getElementById('graceOverlay').classList.remove('open');}
+  });
+
+  /* ---------- letters ---------- */
+  var LETTERS={
+    sad:{t:'Open when you\'re sad',p:[
+      'I don\'t know how today treated you, but I know this: you are the strongest, kindest person I\'ve ever met, and one sad day doesn\'t erase that.',
+      'Cry if you need to. Then remember — somewhere far away, I\'m counting down the seconds until I can hold you and everything feels lighter.',
+      'You\'ve never been alone in this. Not for one single day.',
+      'And when you\'re ready, tell me all about it. You know I stay up as long as it takes, no matter what time it is here or there.'
+    ],s:'Always yours, Julie ❤️'},
+    miss:{t:'Open when you miss me',p:[
+      'Close your eyes. Remember the last video call — your laugh through the static, my terrible connection, the "one more minute" that turned into an hour.',
+      'That\'s not missing. That\'s us. We\'re always on the same call, even when the phone is off.',
+      'Look at the moon tonight. I\'m looking at it too. Same moon, same you, same us.',
+      'And when December 23 comes, we\'ll count the seconds out loud — and make up for every single one we missed.'
+    ],s:'Your Julie ❤️'},
+    stress:{t:'Open when you\'re stressed',p:[
+      'Hey. Breathe. In… and out.',
+      'You take care of so many students, so many people — it\'s okay to let someone take care of you for once. That someone is me, even from far away.',
+      'Whatever it is, it\'s temporary. You\'ve survived 100% of your hard days so far. And from now on, you won\'t have to survive them alone.',
+      'Also — you\'re a teacher. You literally teach people how to handle hard things. Today, let me handle you for a change. 💛'
+    ],s:'Your calm engineer ❤️'},
+    hug:{t:'Open when you need a hug',p:[
+      'Consider this the longest, warmest hug — the kind that lasts until December 23 and beyond.',
+      'Imagine my arms around you, Sol and Luna piled on top of us, and no distance anywhere in the world.',
+      'That\'s not a fantasy. That\'s a plan. ❤️',
+      'Until then, here\'s my promise: the next hug will be longer, warmer, and with zero kilometers between us.'
+    ],s:'Hugging you already, Julie ❤️'},
+    sleep:{t:'Open when you can\'t sleep',p:[
+      'Hey you. Still awake? Fine — keep the phone, but read this first.',
+      'Whatever is spinning in your head tonight, it will still be there tomorrow — but lighter. And I\'ll be on the other side of it, awake too, thinking of you.',
+      'Close your eyes. Imagine my arm around you, Sol and Luna curled at our feet, and the quiet of our house.',
+      'Sleep, Babyyy. I\'ll take the night shift. 🌙'
+    ],s:'Yours, even at 3 AM ❤️'},
+    proud:{t:'Open when you\'re proud of yourself',p:[
+      'I knew it. I knew you\'d do it. But hearing it from you is my favorite sound in the world.',
+      'You worked for this. Every late night, every doubt you swallowed, every "I can\'t" you turned into "I did" — it all became this.',
+      'I\'m not just proud of you. I\'m in awe of you.',
+      'Celebrate tonight. And save me a piece of your happiness — I\'ll collect it in person. 🎉'
+    ],s:'Your biggest fan, Julie ❤️'},
+    doubt:{t:'Open when you doubt us',p:[
+      'Hey. Whatever whisper told you "maybe this won\'t last" — it\'s lying. The distance is hard, but it has never once been harder than how we love.',
+      'We\'ve already crossed an ocean, three TikTok lives, a thousand calls, and two families saying yes. Do you really think a little doubt can undo us?',
+      'I choose you. On the easy days and the hard ones, on the near days and the far ones. Every single time, Babyyy.',
+      'And when in doubt, reread this whole website. It\'s my proof, written in gold. ✨'
+    ],s:'Certain about us, Julie ❤️'},
+    promise:{t:'The Promise Letter 💍',p:[
+      'Here are my promises, written down so you can open them on any day you need reminding:',
+      'I promise to keep choosing you — on the easy days, on the far days, on the days when the connection freezes and our call keeps buffering.',
+      'I promise to listen to your stories — all of them, as many times as you want. They\'re yours, so they\'re my favorites too.',
+      'I promise to keep asking "kumain ka na ba?" even when it\'s annoying. Because caring about you is my favorite habit.',
+      'I promise to make every plan I have for us happen — as much as I can, and then some.',
+      'And I promise this above all: every 21st of the month — our day — I will always find my way back to you.'
+    ],s:'Promised, forever — Julie ❤️'},
+    anniv:{t:'Open on December 21 — our 3rd monthiversary 🎂',p:[
+      'Three months ago, a random TikTok live handed me the best misunderstanding of my life. I still think about how lucky I am that your username was "mrzzgrc" — because that little typo is how I found you.',
+      'Three months of good mornings and good nights. Of "Wag ka muna matulog. Kain ka muna." and goodnights that never really felt final. Of a door that finally felt like home — and two little brown guardians who decided I was allowed to stay.',
+      'They say three months is just the beginning. Good. Because I don\'t just want the highlight reel with you — I want all of it: the video calls, the quiet calls, the ordinary days that somehow became my favorite place in the world.',
+      'Thank you for your patience with my distance, for laughing at my jokes through a screen, for letting someone who called you Mrs. Grace by accident become the person you call Loveyyy.',
+      'Happy 3rd monthiversary, my Babyyy. I love you yesterday, today, and every December 21 after this one — and I\'ll spend every one of them proving that you\'re the best thing that ever happened to me.'
+    ],s:'Forever your Loveyyy ❤️'}
+  };
+  document.querySelectorAll('.letter-card').forEach(function(c){
+    c.addEventListener('click',function(){
+      var L=LETTERS[c.dataset.letter];
+      openModal(L.t,L.p,L.s);
+    });
+  });
+
+  /* ---------- memory stars ---------- */
+  document.querySelectorAll('.mstar').forEach(function(st){
+    st.addEventListener('click',function(){
+      openModal('A memory ✦',[st.dataset.memory],'— Julie');
+    });
+  });
+
+  /* ---------- final lines ---------- */
+  var finIO=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      finIO.disconnect();
+      var lines=document.querySelectorAll('[data-fl]'),d=300;
+      lines.forEach(function(l){setTimeout(function(){l.classList.add('in');},d);d+=1400;});
+      setTimeout(function(){document.getElementById('sig').classList.add('in');},d+400);
+    });
+  },{threshold:.4});
+  finIO.observe(document.getElementById('final'));
+
+  /* ---------- hidden section ---------- */
+  document.getElementById('secretTrigger').addEventListener('click',function(){
+    var sec=document.getElementById('secretSection');
+    sec.classList.add('show');
+    sec.scrollIntoView({behavior:'smooth'});
+    this.style.display='none';
+  });
+
+  /* ---------- easter egg 1: sunflower x5 ---------- */
+  var sfCount=0,sfTimer=null,sfBtn=document.getElementById('sunflowerBtn');
+  var toast=document.getElementById('toast'),toastT=document.getElementById('toastTitle'),toastB=document.getElementById('toastBody');
+  function showToast(title,body){
+    toastT.textContent=title;toastB.textContent=body;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t=setTimeout(function(){toast.classList.remove('show');},6500);
+  }
+  sfBtn.addEventListener('click',function(){
+    sfCount++;
+    sfBtn.classList.remove('pop');void sfBtn.offsetWidth;sfBtn.classList.add('pop');
+    clearTimeout(sfTimer);
+    sfTimer=setTimeout(function(){sfCount=0;},2500);
+    if(sfCount>=5){
+      sfCount=0;
+      showToast('🌻 A secret, for you',
+        'You know what\'s funny? That TikTok live was random… but you were never random to me. You\'ve been my favorite notification ever since. 💛');
+    }
+  });
+
+  /* ---------- easter egg 2: type "mrs grace" ---------- */
+  var buf='';
+  addEventListener('keydown',function(e){
+    if(e.key.length!==1)return;
+    buf=(buf+e.key.toLowerCase()).slice(-14);
+    var clean=buf.replace(/[^a-z]/g,'');
+    if(clean.endsWith('mrsgrace')||clean.endsWith('mrgrace')){
+      buf='';
+      document.getElementById('graceOverlay').classList.add('open');
+    }
+  });
+  document.getElementById('closeGrace').addEventListener('click',function(){
+    document.getElementById('graceOverlay').classList.remove('open');
+  });
+})();
+</script>
+</body>
+</html>
