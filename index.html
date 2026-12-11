@@ -864,31 +864,44 @@
     if(!reduceMotion)requestAnimationFrame(drawP);
   })();
 
-  /* ---------- hero typewriter ---------- */
+  /* ---------- hero typewriter (tappable hero = skip to the button) ---------- */
+  var heroDone=false;
   function type(el,text,speed,done){
     var i=0;
     (function step(){
+      if(heroDone)return;
       if(i<=text.length){el.textContent=text.slice(0,i++);setTimeout(step,speed);}
       else if(done)done();
     })();
   }
   var c1=document.getElementById('caret1');
-  type(document.getElementById('l1'),'To Mrs. Grace',95,function(){
-    setTimeout(function(){
-      c1.style.display='none';
-      type(document.getElementById('l2'),'…or so I thought.',70,function(){
-        setTimeout(function(){
-          type(document.getElementById('l3'),'Because your TikTok username fooled me.',55,function(){
-            setTimeout(function(){
-              type(document.getElementById('l4'),'The best misunderstanding of my life.',55,function(){
-                setTimeout(function(){document.getElementById('startBtn').classList.add('show');},700);
-              });
-            },900);
-          });
-        },900);
-      });
-    },1600);
-  });
+  var HERO_LINES=[
+    ['l1','To Mrs. Grace',70],
+    ['l2','…or so I thought.',45],
+    ['l3','Because your TikTok username fooled me.',40],
+    ['l4','The best misunderstanding of my life.',40]
+  ];
+  function heroSkip(){
+    if(heroDone)return;
+    heroDone=true;
+    document.getElementById('l1').textContent='To Mrs. Grace';
+    document.getElementById('l2').textContent='…or so I thought.';
+    document.getElementById('l3').textContent='Because your TikTok username fooled me.';
+    document.getElementById('l4').textContent='The best misunderstanding of my life.';
+    c1.style.display='none';
+    document.getElementById('startBtn').classList.add('show');
+  }
+  function typeSeq(list,i){
+    if(heroDone)return;
+    if(i>=list.length){document.getElementById('startBtn').classList.add('show');return;}
+    var row=list[i];
+    type(document.getElementById(row[0]),row[1],row[2],function(){
+      if(row[0]==='l1')c1.style.display='none';
+      setTimeout(function(){typeSeq(list,i+1);},600);
+    });
+  }
+  typeSeq(HERO_LINES,0);
+  document.getElementById('hero').addEventListener('click',heroSkip);
   document.getElementById('startBtn').addEventListener('click',function(){
     document.getElementById('tiktok').scrollIntoView({behavior:'smooth'});
   });
@@ -1134,6 +1147,7 @@
     musicBtn.title='music unavailable on this network';
   };
   document.head.appendChild(ytTag);
+  var pendingStart=false,armed=false;
   window.onYouTubeIframeAPIReady=function(){
     ytReady=true;
     ytPlayer=new YT.Player('ytHost',{
@@ -1141,23 +1155,26 @@
       playerVars:{autoplay:0,controls:0,loop:1,playlist:YT_ID,modestbranding:1,playsinline:1},
       events:{onReady:function(e){
         e.target.setVolume(45);
+        if(pendingStart){startMusic();return;}
         try{e.target.playVideo();}catch(err){}
-        setTimeout(function(){
-          if(!musicOn&&ytPlayer&&ytPlayer.getPlayerState&&ytPlayer.getPlayerState()!==1)armFirstTap();
-        },1500);
       }}
     });
   };
   function armFirstTap(){
-    if(musicStarted)return;
+    if(armed)return;
+    armed=true;
     var h=function(){
       document.removeEventListener('pointerdown',h);
       document.removeEventListener('click',h);
-      startMusic();
+      if(ytPlayer&&ytReady){startMusic();}else{pendingStart=true;}
     };
     document.addEventListener('pointerdown',h);
     document.addEventListener('click',h);
   }
+  armFirstTap();
+  setTimeout(function(){
+    if(!musicStarted)showToast('🎵','tap anywhere — our song is waiting 💙');
+  },3500);
   function startMusic(){
     if(!ytPlayer)return;
     musicStarted=true;musicOn=true;
