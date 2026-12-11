@@ -82,11 +82,11 @@
     overflow:hidden;
   }
   #hero::before,#hero::after{
-    content:'';position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;
-    animation:drift 14s ease-in-out infinite alternate;
+    content:'';position:absolute;border-radius:50%;opacity:.55;
+    animation:drift 14s ease-in-out infinite alternate;will-change:transform;
   }
-  #hero::before{width:420px;height:420px;background:rgba(217,180,91,.10);top:-120px;right:-80px}
-  #hero::after{width:360px;height:360px;background:rgba(110,140,235,.17);bottom:-100px;left:-60px;animation-delay:-7s}
+  #hero::before{width:420px;height:420px;background:radial-gradient(circle,rgba(217,180,91,.16),transparent 70%);top:-120px;right:-80px}
+  #hero::after{width:360px;height:360px;background:radial-gradient(circle,rgba(110,140,235,.22),transparent 70%);bottom:-100px;left:-60px;animation-delay:-7s}
   #l4{color:#b9c6ec}
   #messages{background:radial-gradient(820px 520px at 22% 28%,rgba(110,140,235,.09),transparent 65%)}
   #calls{background:radial-gradient(820px 520px at 78% 30%,rgba(110,140,235,.08),transparent 65%)}
@@ -355,7 +355,7 @@
   .modal{
     position:fixed;inset:0;z-index:60;display:none;
     align-items:center;justify-content:center;padding:22px;
-    background:rgba(6,9,22,.82);backdrop-filter:blur(6px);
+    background:rgba(6,9,22,.93);
   }
   .modal.open{display:flex;animation:fadeIn .4s ease}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -410,8 +410,8 @@
   #sunflowerBtn{
     position:fixed;bottom:22px;right:22px;z-index:50;
     width:52px;height:52px;border-radius:50%;border:1px solid rgba(233,180,76,.4);
-    background:rgba(11,16,38,.8);font-size:1.5rem;cursor:pointer;
-    transition:transform .3s ease;backdrop-filter:blur(4px);
+    background:rgba(11,16,38,.92);font-size:1.5rem;cursor:pointer;
+    transition:transform .3s ease;
   }
   #sunflowerBtn:hover{transform:scale(1.12) rotate(12deg)}
   #sunflowerBtn.pop{animation:pop .4s ease}
@@ -826,7 +826,9 @@
   var cv=document.getElementById('particles'),ctx=cv.getContext('2d'),P=[];
   function sizeCv(){cv.width=innerWidth;cv.height=innerHeight;}
   sizeCv();addEventListener('resize',sizeCv);
-  var N=Math.min(70,Math.floor(innerWidth/18));
+  var isMobile=matchMedia('(max-width:700px)').matches;
+  var reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N=isMobile?22:Math.min(70,Math.floor(innerWidth/18));
   for(var i=0;i<N;i++){P.push({
     x:Math.random()*innerWidth,y:Math.random()*innerHeight,
     r:Math.random()*2.2+.6,
@@ -844,7 +846,7 @@
       ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
       ctx.fillStyle='rgba('+p.c+','+al.toFixed(3)+')';ctx.fill();
     }
-    requestAnimationFrame(drawP);
+    if(!reduceMotion)requestAnimationFrame(drawP);
   })();
 
   /* ---------- hero typewriter ---------- */
