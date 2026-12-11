@@ -6,18 +6,18 @@
 <title>The Best Misunderstanding of My Life</title>
 <style>
   :root{
-    --navy:#0b1026;
-    --navy-2:#101736;
-    --navy-3:#161f45;
+    --navy:#0a1526;
+    --navy-2:#0e1b33;
+    --navy-3:#12284a;
     --gold:#d9b45b;
     --gold-soft:#e6c987;
     --gold-dim:rgba(217,180,91,.35);
     --cream:#f6efe3;
     --cream-dim:rgba(246,239,227,.72);
     --sunflower:#e9b44c;
-    --blue:#8ea6e0;
+    --blue:#6fa8dc;
     --blue-deep:#3d5aa8;
-    --blue-dim:rgba(142,166,224,.35);
+    --blue-dim:rgba(111,168,220,.35);
     --serif:Georgia,'Playfair Display','Times New Roman',serif;
     --sans:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   }
@@ -77,7 +77,7 @@
   #hero{
     background:
       radial-gradient(1200px 700px at 70% 15%,rgba(217,180,91,.10),transparent 60%),
-      radial-gradient(900px 600px at 20% 85%,rgba(90,110,200,.12),transparent 60%),
+      radial-gradient(900px 600px at 20% 85%,rgba(64,124,204,.12),transparent 60%),
       var(--navy);
     overflow:hidden;
   }
@@ -86,13 +86,13 @@
     animation:drift 14s ease-in-out infinite alternate;will-change:transform;
   }
   #hero::before{width:420px;height:420px;background:radial-gradient(circle,rgba(217,180,91,.16),transparent 70%);top:-120px;right:-80px}
-  #hero::after{width:360px;height:360px;background:radial-gradient(circle,rgba(110,140,235,.22),transparent 70%);bottom:-100px;left:-60px;animation-delay:-7s}
-  #l4{color:#b9c6ec}
-  #messages{background:radial-gradient(820px 520px at 22% 28%,rgba(110,140,235,.09),transparent 65%)}
-  #calls{background:radial-gradient(820px 520px at 78% 30%,rgba(110,140,235,.08),transparent 65%)}
-  #nicknames{background:radial-gradient(700px 460px at 50% 20%,rgba(110,140,235,.07),transparent 65%)}
-  #distance{background:radial-gradient(900px 560px at 65% 45%,rgba(110,140,235,.10),transparent 65%)}
-  #nicknames .chip{border-color:var(--blue-dim);color:#cfd9f2}
+  #hero::after{width:360px;height:360px;background:radial-gradient(circle,rgba(74,134,214,.22),transparent 70%);bottom:-100px;left:-60px;animation-delay:-7s}
+  #l4{color:#bcd7f2}
+  #messages{background:radial-gradient(820px 520px at 22% 28%,rgba(74,134,214,.09),transparent 65%)}
+  #calls{background:radial-gradient(820px 520px at 78% 30%,rgba(74,134,214,.08),transparent 65%)}
+  #nicknames{background:radial-gradient(700px 460px at 50% 20%,rgba(74,134,214,.07),transparent 65%)}
+  #distance{background:radial-gradient(900px 560px at 65% 45%,rgba(74,134,214,.10),transparent 65%)}
+  #nicknames .chip{border-color:var(--blue-dim);color:#d3e6f8}
   .pin.ph{fill:var(--blue)}
   .pin-ring.ph{stroke:var(--blue)}
   @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,-30px) scale(1.12)}}
@@ -139,7 +139,7 @@
   .t-item::before{
     content:'';position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;
     background:var(--navy);border:2px solid var(--gold);
-    box-shadow:0 0 12px rgba(142,166,224,.55);
+    box-shadow:0 0 12px rgba(111,168,220,.55);
   }
   .t-item .t-date{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
   .t-item p{color:var(--cream-dim);font-size:1.05rem;margin-top:4px}
@@ -153,8 +153,8 @@
   }
   .chat-head{
     display:flex;align-items:center;gap:12px;padding:14px 18px;
-    border-bottom:1px solid rgba(142,166,224,.22);
-    background:linear-gradient(90deg,rgba(61,90,168,.20),rgba(217,180,91,.06));
+    border-bottom:1px solid rgba(111,168,220,.22);
+    background:linear-gradient(90deg,rgba(46,107,184,.20),rgba(217,180,91,.06));
   }
   .chat-ava{
     width:40px;height:40px;border-radius:50%;
@@ -170,8 +170,8 @@
     opacity:0;transform:translateY(12px);transition:all .6s ease;
   }
   .bub.in{opacity:1;transform:none}
-  .bub.them{align-self:flex-start;background:linear-gradient(150deg,#1b2a55,#182347);
-    border:1px solid rgba(142,166,224,.25);border-bottom-left-radius:5px;color:var(--cream)}
+  .bub.them{align-self:flex-start;background:linear-gradient(150deg,#123055,#0f2745);
+    border:1px solid rgba(111,168,220,.25);border-bottom-left-radius:5px;color:var(--cream)}
   .bub.me{align-self:flex-end;background:linear-gradient(135deg,#3a2f14,#4d3d18);
     border:1px solid rgba(217,180,91,.35);border-bottom-right-radius:5px;color:var(--gold-soft)}
   .bub.typing{display:flex;gap:5px;align-items:center;padding:14px 18px}
@@ -189,7 +189,7 @@
   .phone .notch{width:90px;height:6px;border-radius:3px;background:rgba(246,239,227,.15);margin:2px auto 14px}
   .screen{
     border-radius:24px;overflow:hidden;
-    background:linear-gradient(160deg,#141c3f,#0d1330 70%);
+    background:linear-gradient(160deg,#0f2a4a,#0c2038 70%);
     padding:26px 18px;position:relative;
   }
   .screen .who{font-family:var(--serif);font-size:1.25rem;color:var(--cream)}
@@ -248,16 +248,16 @@
   }
   .dog-card:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(0,0,0,.45)}
   .dog-card.sol{background:linear-gradient(170deg,#2a2210,#141021 75%)}
-  .dog-card.lune{background:linear-gradient(170deg,#131a3d,#0d1020 75%)}
+  .dog-card.lune{background:linear-gradient(170deg,#0e2440,#0d1020 75%)}
   .dog-ava{
     width:96px;height:96px;border-radius:50%;margin:0 auto 16px;
     display:flex;align-items:center;justify-content:center;font-size:2.6rem;
   }
   .sol .dog-ava{background:radial-gradient(circle at 35% 30%,#f4d98b,#c99a35);box-shadow:0 0 34px rgba(233,180,76,.5)}
-  .lune .dog-ava{background:radial-gradient(circle at 35% 30%,#cdd6ff,#5a6aa8);box-shadow:0 0 34px rgba(140,160,255,.4)}
+  .lune .dog-ava{background:radial-gradient(circle at 35% 30%,#cfe4f7,#4a7fb5);box-shadow:0 0 34px rgba(140,160,255,.4)}
   .dog-card h3{font-family:var(--serif);font-weight:400;font-size:1.7rem}
   .sol h3{color:var(--sunflower)}
-  .lune h3{color:#aab8f0}
+  .lune h3{color:#9ec3ea}
   .dog-card .breed{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cream-dim);margin:4px 0 14px}
   .dog-card p{font-size:.92rem;color:var(--cream-dim)}
 
@@ -377,7 +377,7 @@
   .modal-close:hover{color:var(--gold)}
 
   /* ---------- final ---------- */
-  #final{background:linear-gradient(180deg,var(--navy),#070b1c)}
+  #final{background:linear-gradient(180deg,var(--navy),#061120)}
   .final-line{
     font-family:var(--serif);font-size:clamp(1.4rem,3.6vw,2.3rem);
     color:var(--cream);margin:14px 0;opacity:0;transform:translateY(20px);
@@ -397,7 +397,7 @@
   .hidden-trigger:hover{color:var(--gold)}
 
   /* hidden section */
-  #secretSection{display:none;background:#070b1c}
+  #secretSection{display:none;background:#061120}
   #secretSection.show{display:flex}
   .secret-list{max-width:600px;margin:24px auto 0;text-align:left}
   .secret-list li{
@@ -593,7 +593,7 @@
             <circle id="gaugeArc" cx="75" cy="75" r="64" fill="none" stroke="url(#gg)" stroke-width="8"
               stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
             <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#e6c987"/><stop offset=".55" stop-color="#e9b44c"/><stop offset="1" stop-color="#8ea6e0"/>
+              <stop offset="0" stop-color="#e6c987"/><stop offset=".55" stop-color="#e9b44c"/><stop offset="1" stop-color="#6fa8dc"/>
             </linearGradient></defs>
           </svg>
           <div class="num"><span id="gaugeNum">0</span>%</div>
@@ -834,7 +834,7 @@
     r:Math.random()*2.2+.6,
     vx:(Math.random()-.5)*.22,vy:-(Math.random()*.3+.08),
     a:Math.random()*.5+.15,tw:Math.random()*Math.PI*2,
-    c:Math.random()<.3?'142,166,224':'217,180,91'
+    c:Math.random()<.3?'111,168,220':'217,180,91'
   });}
   (function drawP(){
     ctx.clearRect(0,0,cv.width,cv.height);
