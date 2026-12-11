@@ -417,6 +417,19 @@
   #sunflowerBtn.pop{animation:pop .4s ease}
   @keyframes pop{50%{transform:scale(1.35) rotate(20deg)}}
 
+  #musicBtn{
+    position:fixed;bottom:84px;right:22px;z-index:50;
+    width:52px;height:52px;border-radius:50%;border:1px solid rgba(111,168,220,.45);
+    background:rgba(10,21,38,.92);font-size:1.35rem;cursor:pointer;color:var(--cream);
+    transition:transform .3s ease;
+  }
+  #musicBtn:hover{transform:scale(1.12)}
+  #musicBtn.pulse{animation:mpulse 2s infinite}
+  @keyframes mpulse{0%{box-shadow:0 0 0 0 rgba(111,168,220,.45)}100%{box-shadow:0 0 0 16px rgba(111,168,220,0)}}
+  #musicBtn.playing{border-color:var(--gold-dim);animation:none;opacity:.85}
+  #musicBtn.dim{opacity:.4}
+  #ytHost{position:fixed;left:-20px;top:-20px;width:2px;height:2px;opacity:0;pointer-events:none}
+
   .toast{
     position:fixed;bottom:90px;right:22px;z-index:70;max-width:320px;
     background:linear-gradient(150deg,#2a2210,#171226);
@@ -816,6 +829,8 @@
 </div>
 
 <button id="sunflowerBtn" title="🌻" aria-label="sunflower">🌻</button>
+<button id="musicBtn" class="pulse" title="music" aria-label="toggle music">🎵</button>
+<div id="ytHost" aria-hidden="true"></div>
 <div class="toast" id="toast"><div class="t-title" id="toastTitle"></div><div id="toastBody"></div></div>
 
 <script>
@@ -1106,6 +1121,63 @@
   });
   document.getElementById('closeGrace').addEventListener('click',function(){
     document.getElementById('graceOverlay').classList.remove('open');
+  });
+
+  /* ---------- background music: Huling Pahina ---------- */
+  var YT_ID='eT6u29xVF8I';
+  var musicBtn=document.getElementById('musicBtn');
+  var ytPlayer=null,ytReady=false,musicStarted=false,musicOn=false,notified=false;
+  var ytTag=document.createElement('script');
+  ytTag.src='https://www.youtube.com/iframe_api';
+  ytTag.onerror=function(){
+    musicBtn.classList.remove('pulse');musicBtn.classList.add('dim');
+    musicBtn.title='music unavailable on this network';
+  };
+  document.head.appendChild(ytTag);
+  window.onYouTubeIframeAPIReady=function(){
+    ytReady=true;
+    ytPlayer=new YT.Player('ytHost',{
+      videoId:YT_ID,
+      playerVars:{autoplay:0,controls:0,loop:1,playlist:YT_ID,modestbranding:1,playsinline:1},
+      events:{onReady:function(e){
+        e.target.setVolume(45);
+        try{e.target.playVideo();}catch(err){}
+        setTimeout(function(){
+          if(!musicOn&&ytPlayer&&ytPlayer.getPlayerState&&ytPlayer.getPlayerState()!==1)armFirstTap();
+        },1500);
+      }}
+    });
+  };
+  function armFirstTap(){
+    if(musicStarted)return;
+    var h=function(){
+      document.removeEventListener('pointerdown',h);
+      document.removeEventListener('click',h);
+      startMusic();
+    };
+    document.addEventListener('pointerdown',h);
+    document.addEventListener('click',h);
+  }
+  function startMusic(){
+    if(!ytPlayer)return;
+    musicStarted=true;musicOn=true;
+    try{ytPlayer.unMute();ytPlayer.setVolume(45);ytPlayer.playVideo();}catch(err){}
+    musicBtn.classList.remove('pulse');musicBtn.classList.add('playing');
+    musicBtn.title='pause music';
+    if(!notified){notified=true;showToast('🎵','now playing: Huling Pahina 💙');}
+  }
+  musicBtn.addEventListener('click',function(){
+    if(!ytReady){showToast('🎵','one sec — loading the song…');return;}
+    if(!musicStarted){startMusic();return;}
+    if(musicOn){
+      musicOn=false;ytPlayer.pauseVideo();
+      musicBtn.classList.remove('playing');musicBtn.classList.add('pulse');
+      musicBtn.title='play music';
+    }else{
+      musicOn=true;ytPlayer.playVideo();
+      musicBtn.classList.add('playing');musicBtn.classList.remove('pulse');
+      musicBtn.title='pause music';
+    }
   });
 })();
 </script>
